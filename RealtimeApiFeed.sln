@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36401.2 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RealtimeApiFeed", "RealtimeApiFeed\RealtimeApiFeed\RealtimeApiFeed.csproj", "{E7A78705-EFE9-4135-BD2A-2EB4C663B182}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RealtimeApiFeed.Client", "RealtimeApiFeed\RealtimeApiFeed.Client\RealtimeApiFeed.Client.csproj", "{FC59056F-2397-4181-9532-A48EFF90D616}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E7A78705-EFE9-4135-BD2A-2EB4C663B182}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E7A78705-EFE9-4135-BD2A-2EB4C663B182}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E7A78705-EFE9-4135-BD2A-2EB4C663B182}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E7A78705-EFE9-4135-BD2A-2EB4C663B182}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FC59056F-2397-4181-9532-A48EFF90D616}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FC59056F-2397-4181-9532-A48EFF90D616}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FC59056F-2397-4181-9532-A48EFF90D616}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FC59056F-2397-4181-9532-A48EFF90D616}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {6FAB2A8F-3EFC-4B05-85C2-95C61CDA97AC}
+	EndGlobalSection
+EndGlobal

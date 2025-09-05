@@ -1,0 +1,93 @@
+﻿
+@using Microsoft.AspNetCore.SignalR.Client
+@inject NavigationManager Nav
+@implements IAsyncDisposable
+
+<div style="margin-top:20px;padding:15px;background:#f0f8ff;border-radius:8px;border-left:4px solid #007bff;">
+  <h4 style="margin-top:0;color:#007bff;">Live API Activity</h4>
+
+  @if (_connecting)
+  {
+      <div style="color:#666;">Connecting to activity feed...</div>
+  }
+  else if (_failed)
+  {
+      <div style="color:#dc3545;">Connection failed: @_error</div>
+  }
+  else if (_connected)
+  {
+      <div style="color:#28a745;margin-bottom:8px;">Connected to live API feed</div>
+  }
+
+  <div style="font-family:'Courier New',monospace;font-size:13px;max-height:300px;overflow-y:auto;background:#fff;padding:10px;border-radius:4px;">
+    @if (_events.Count == 0)
+    {
+        <div style="color:#666;">No activity yet...</div>
+    }
+    else
+    {
+        @foreach (var e in _events)
+        {
+            var isPost = e.log?.StartsWith("POST", StringComparison.OrdinalIgnoreCase) ?? false;
+            <div style="margin-bottom:8px;padding:8px;border-radius:4px;
+                        background:@(isPost ? "#e7f3ff" : "#f0f9ff");
+                        border-left:@(isPost ? "3px solid #007bff" : "3px solid #17a2b8");">
+                <div style="font-weight:bold;color:#495057;">[@e.timestamp] @e.log</div>
+            </div>
+        }
+    }
+  </div>
+</div>
+
+@code {
+    private HubConnection? _hub;
+    private bool _connecting = true, _connected, _failed;
+    private string? _error;
+    private readonly List<ApiActivityEvent> _events = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        _hub = new HubConnectionBuilder()
+            .WithUrl(Nav.ToAbsoluteUri("/apihub"))
+            .WithAutomaticReconnect()
+            .Build();
+
+        _hub.On<ApiActivityEvent>("ApiActivity", e =>
+        {
+            _events.Add(e);
+            if (_events.Count > 50) _events.RemoveAt(0); // keep last 50
+            InvokeAsync(StateHasChanged);
+        });
+
+        try
+        {
+            await _hub.StartAsync();
+            _connected = true;
+            _connecting = false;
+
+            // join the group if your hub uses it
+            await _hub.InvokeAsync("JoinActivityFeed");
+        }
+        catch (Exception ex)
+        {
+            _failed = true;
+            _connecting = false;
+            _error = ex.Message;
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_hub is not null)
+        {
+            try { await _hub.StopAsync(); } catch { }
+            try { await _hub.DisposeAsync(); } catch { }
+        }
+    }
+
+    public class ApiActivityEvent
+    {
+        public string? timestamp { get; set; }
+        public string? log { get; set; }
+    }
+}
